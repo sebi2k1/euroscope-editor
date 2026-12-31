@@ -24,7 +24,7 @@ npm run dev
 | `npm run pictures` | Takes the pictures of the manual again |
 
 Run `npm run check`, `npm test` and `npm run test:browser` before a pull request, and `npm run test:real` too after a change
-in `src/core`. What is on `main` and passes the tests goes online by itself, at https://sebi2k1.github.io/euroscope-editor/.
+in `src/core`.
 
 ## Rules
 
