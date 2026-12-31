@@ -1,0 +1,93 @@
+/*
+ * The look of EuroScope: one bar of dark green cells with thin white symbols, list windows with a green title
+ * bar on near-black, and orange for what is chosen.
+ */
+:root {
+  color-scheme: dark;
+  /* EuroScope's own greens from dark to light, and its orange. */
+  --groove: #05221c;
+  --shade: #083028;
+  --bar: #0b4136;
+  --lit: #105f4f;
+  --edge: #7d9a94;
+  --orange: #ff8040;
+
+  --ground: #0b0c0e;
+  --field: #171a1c;
+  --line: #262c2c;
+  --text: #e6eeec;
+  --muted: #a3b8b2;
+  --bad: #ff7a70;
+  --warn: #ffd24d;
+  --good: #6fe0a0;
+  --info: #8cc8ff;
+
+  --taxi: #3ddc84;
+  --end: #ff7a6b;
+  --exit: #63a9ff;
+  --vehicle: #e8b339;
+  --osm: #b48cff;
+  --departure: #7cc4ff;
+  --arrival: #ffe08a;
+
+  --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+  font: 12px/1.4 Arial, "Liberation Sans", Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--ground);
+  color: var(--text);
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+pre {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+ul,
+ol {
+  list-style: none;
+}
+pre,
+code {
+  font: inherit;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+.icon .fill {
+  fill: currentColor;
+  stroke: none;
+}

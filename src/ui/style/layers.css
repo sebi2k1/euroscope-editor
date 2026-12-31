@@ -1,0 +1,103 @@
+.screen {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+}
+:is(.screen, .radar) h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 2px;
+  color: #fff;
+}
+.screen h3 {
+  font: 700 13px var(--mono);
+}
+.screen .cells {
+  padding-block: 4px;
+}
+.delta {
+  margin-left: 6px;
+  color: var(--orange);
+  font-family: var(--mono);
+}
+.radar {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.radar h3 .icon {
+  width: 14px;
+  height: 14px;
+}
+.radar h3 .icon:last-child {
+  width: 11px;
+  height: 11px;
+  color: var(--muted);
+}
+.radar select,
+.look select {
+  width: calc(100% - 16px);
+  margin: 2px 8px 4px;
+}
+.branch .head {
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+}
+.branch label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 24px;
+  cursor: pointer;
+}
+.branch :is(.head, li):hover {
+  background: var(--shade);
+}
+.branch label .icon {
+  width: 14px;
+  height: 14px;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.arrow .icon {
+  width: 9px;
+  height: 9px;
+  color: var(--edge);
+}
+.branch li {
+  padding: 0 8px 0 40px;
+}
+.branch li .name {
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+}
+.look label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.look input[type="number"] {
+  width: 66px;
+}
+.look select {
+  width: 100%;
+  margin: 0;
+}

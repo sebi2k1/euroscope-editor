@@ -1,0 +1,21 @@
+node_modules/
+dist/
+
+# Navigation data never belongs in this repository, except for the hand-written example.
+# `npm run testdata` downloads public files into testdata/. Files of packages that aren't public can go
+# into private/ for tests. Both stay on your machine.
+testdata/
+private/
+*.sct
+*.sct2
+*.ese
+*.asr
+*.rwy
+*.prf
+*.patch
+*GRpluginMaps*
+TopSky*.txt
+isec.txt
+airway.txt
+*.osm
+!test/fixtures/example/**

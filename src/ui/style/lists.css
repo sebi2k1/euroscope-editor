@@ -1,0 +1,146 @@
+.columns,
+.list button {
+  display: grid;
+  grid-template-columns: 1fr 1fr 34px 38px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0 8px;
+  font-family: var(--mono);
+  text-align: left;
+}
+.columns {
+  height: 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.list button {
+  height: 24px;
+  border: 0;
+  background: none;
+  color: var(--text);
+}
+.list button:hover {
+  background: var(--shade);
+}
+.list button > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list button > span:first-child {
+  color: #fff;
+}
+.list button > .wide {
+  grid-column: 2 / -1;
+  color: var(--muted);
+}
+.list .icon {
+  width: 14px;
+  height: 14px;
+}
+.rows {
+  flex: 1 1 200px !important;
+  min-height: 120px;
+  overflow-y: auto;
+  scrollbar-color: #2c6a5d transparent;
+  scrollbar-width: thin;
+}
+.kinds {
+  padding: 4px 8px 0;
+}
+.section {
+  border-top: 1px solid var(--line);
+}
+.section > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 8px;
+  background: #111615;
+  list-style: none;
+  cursor: pointer;
+}
+.section > summary::before {
+  content: "";
+  flex: none;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--edge);
+  margin-right: -4px;
+}
+.section[open] > summary::before {
+  transform: rotate(90deg);
+  transform-origin: 3px 50%;
+}
+.section > summary:hover {
+  background: var(--shade);
+}
+.section > summary .icon {
+  width: 14px;
+  height: 14px;
+}
+.section .cells.small {
+  justify-content: flex-end;
+  padding-bottom: 2px;
+}
+.points {
+  padding: 4px 8px 8px;
+}
+.points li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+}
+.points button,
+.points input {
+  height: 24px;
+  border-color: transparent;
+  background: none;
+  font: 11.5px var(--mono);
+}
+.points button {
+  padding: 0;
+  color: var(--muted);
+}
+.points li:hover {
+  background: var(--shade);
+}
+.points .on {
+  outline: 1px solid var(--orange);
+}
+.points .on button {
+  background: var(--orange);
+  color: #000;
+}
+.source {
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  font: 11px/16px var(--mono);
+  scrollbar-width: thin;
+}
+.source li {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding-right: 8px;
+  color: #c8d3d0;
+}
+.source code {
+  white-space: pre;
+}
+.line-no {
+  flex: none;
+  width: 52px;
+  padding-right: 8px;
+  text-align: right;
+  color: #7f918c;
+  font-family: var(--mono);
+  user-select: none;
+}
+.source :is(.edited, .new) {
+  color: var(--good);
+}

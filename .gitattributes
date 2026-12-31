@@ -1,0 +1,2 @@
+# Byte-exact files: git must never change their line endings or treat them as UTF-8.
+test/fixtures/** -text

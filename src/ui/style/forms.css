@@ -1,0 +1,125 @@
+.heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+  padding: 10px 8px 2px;
+}
+.heading h2 {
+  font: 700 16px/1.2 var(--mono);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.heading p:not(.sr) {
+  grid-column: 2;
+  color: var(--muted);
+}
+.form {
+  display: grid;
+  gap: 4px;
+  padding: 4px 8px 8px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+}
+.field > :is(label, .word) {
+  align-self: start;
+  line-height: 24px;
+  color: var(--muted);
+}
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+}
+.control > :is(input:not([type="color"]), textarea, select, .entry) {
+  flex: 1;
+}
+/* Two short fields next to each other. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+}
+.control.number > input {
+  flex: none;
+  width: 56px;
+}
+.control > .icon {
+  color: var(--warn);
+}
+.control > .city {
+  max-width: 50%;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.control > .route {
+  display: -webkit-box;
+  margin: 4px 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 15px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.joins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 24px;
+}
+.joins > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 3px;
+}
+.joins > .first {
+  border-radius: 50%;
+  background: var(--taxi);
+}
+/* An arrow, like the one on the map at the end of a selected piece. */
+.joins > .last {
+  background: var(--taxi);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.joins button,
+.fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+}
+.joins button {
+  background: var(--shade);
+  border-color: #2c6a5d;
+  padding: 0 6px;
+}
+.joins .line {
+  width: 8px;
+}
+.joins .hint {
+  padding: 0;
+}
+.fix {
+  border-color: var(--warn);
+  background: none;
+  color: var(--warn);
+}
+.fix .icon {
+  width: 13px;
+  height: 13px;
+}
+.fix.all {
+  margin: 4px 8px 8px;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "euroscope-ground-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Viewer and editor for EuroScope ground data (.ese ground network, .sct map, .asr screens) and simulator scenarios, with OpenStreetMap to compare with",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "dev": "node scripts/build.ts --serve",
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:browser": "node --test \"test/browser/*.test.ts\"",
+    "test:real": "node --test \"test/real/*.test.ts\"",
+    "testdata": "node scripts/fetch-testdata.ts",
+    "pictures": "node scripts/pictures.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "preact": "^11.3.0",
+    "typescript": "^7.1.2"
+  }
+}

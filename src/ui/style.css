@@ -1,0 +1,13 @@
+@import "./style/base.css";
+@import "./style/controls.css";
+@import "./style/frame.css";
+@import "./style/map.css";
+@import "./style/windows.css";
+@import "./style/forms.css";
+@import "./style/lists.css";
+@import "./style/osm.css";
+@import "./style/scenarios.css";
+@import "./style/playing.css";
+@import "./style/panels.css";
+@import "./style/layers.css";
+@import "./style/on-top.css";

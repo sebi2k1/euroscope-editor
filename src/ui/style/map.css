@@ -1,0 +1,77 @@
+.stage {
+  /* How much of it the time bar takes. */
+  --below: 0px;
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ground);
+}
+.no-left .stage {
+  grid-column-start: 1;
+}
+.no-right .stage {
+  grid-column-end: -1;
+}
+.map,
+.map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map {
+  height: calc(100% - var(--below));
+  touch-action: none;
+  outline: none;
+}
+.map:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+.bare .map {
+  visibility: hidden;
+}
+.status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 8px;
+  border-top: 1px solid #3c4444;
+  background: #232626;
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.status > .icon {
+  width: 14px;
+  height: 14px;
+  margin-right: -6px;
+}
+.status .hover {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.status span .icon {
+  width: 13px;
+  height: 13px;
+}
+.status .hover {
+  display: block;
+}
+.scale {
+  min-width: 170px;
+  justify-content: flex-end;
+}
+.scale i {
+  height: 6px;
+  border: solid #c8d0ce;
+  border-width: 0 1px 1px;
+  background: linear-gradient(#c8d0ce, #c8d0ce) center / 1px 100% no-repeat;
+}

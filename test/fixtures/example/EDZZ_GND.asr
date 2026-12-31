@@ -1,0 +1,41 @@
+DisplayTypeName:Standard ES radar screen
+DisplayTypeNeedRadarContent:1
+DisplayTypeGeoReferenced:1
+Free Text:EDZZ TWY\A1:freetext
+Free Text:EDZZ TWY\A2:freetext
+Free Text:EDZZ TWY\A3:freetext
+Free Text:EDZZ TWY\A4:freetext
+Free Text:EDZZ TWY\A5:freetext
+Free Text:EDZZ TWY\A:freetext
+Free Text:EDZZ TWY\B:freetext
+Free Text:EDZZ STAND\G1:freetext
+Free Text:EDZZ STAND\G2:freetext
+Free Text:EDZZ STAND\G3:freetext
+Free Text:EDZZ STAND\G4:freetext
+Free Text:EDZZ STAND\G5:freetext
+Free Text:EDZZ STAND\G6:freetext
+Free Text:EDZZ STAND\G7:freetext
+Free Text:EDZZ STAND\G8:freetext
+Free Text:SCT2\Terminal:freetext
+Geo:EDZZ Markings:
+Geo:EDZZ Holding:
+Regions:EDZZ Grass:polygon
+Regions:EDZZ Taxiways:polygon
+Regions:EDZZ Apron:polygon
+Regions:EDZZ Runway:polygon
+Regions:EDZZ Buildings:polygon
+Runways:EDZZ Musterhafen 08-26:centerline
+SHOWC:1
+SHOWSB:0
+BELOW:0
+ABOVE:0
+LEADER:-1
+SHOWLEADER:0
+TURNLEADER:0
+HISTORY_DOTS:0
+SIMULATION_MODE:1
+DISABLEPANNING:0
+DISABLEZOOMING:0
+DisplayRotation:10.00000
+TAGFAMILY:Matias (built in)
+WINDOWAREA:55.192201:5.392315:55.209201:5.448715

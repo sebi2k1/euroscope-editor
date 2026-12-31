@@ -1,0 +1,179 @@
+.runways {
+  padding: 8px 8px 2px;
+}
+.columns.exits,
+.exits li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px 24px;
+  gap: 0;
+  align-items: center;
+}
+.columns.exits {
+  grid-template-columns: minmax(0, 1fr) 74px 26px 78px 42px;
+  gap: 6px;
+  padding-right: 0;
+}
+.exits li {
+  counter-increment: exit;
+}
+.exits li button {
+  height: 26px;
+  padding: 0;
+  border-width: 0;
+  background: none;
+}
+.exits li button:hover:not(:disabled) {
+  background: var(--shade);
+}
+.exits li > button:not(.exit) {
+  display: grid;
+  place-items: center;
+}
+.exits li > button .icon {
+  width: 12px;
+  height: 12px;
+}
+.exits .exit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px 26px 78px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 0 8px;
+  font-family: var(--mono);
+  text-align: left;
+}
+.exits .exit span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+:is(.exits, .landings, .leaving) .on {
+  background: var(--shade);
+  box-shadow: inset 2px 0 0 var(--orange);
+}
+.mark {
+  display: inline-flex;
+}
+.rule.error .mark,
+.toast.error > .icon {
+  color: var(--bad);
+}
+.rule.warning .mark,
+.report .warn {
+  color: var(--warn);
+}
+.rule.info .mark {
+  color: var(--info);
+}
+.findings {
+  padding: 0 8px 6px;
+}
+.findings li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  padding: 2px 0;
+}
+.finding {
+  flex: 1 1 150px;
+  height: auto;
+  min-width: 0;
+  min-height: 24px;
+  padding: 3px 4px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.finding:hover:not(:disabled) {
+  background: var(--shade);
+}
+.finding:disabled > * {
+  opacity: 1;
+}
+.finding :is(.good, .bad) {
+  display: block;
+}
+.result {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 8px 6px;
+  font-family: var(--mono);
+}
+.result strong {
+  color: var(--warn);
+  font-size: 18px;
+}
+.legs button {
+  grid-template-columns: 1fr 74px 50px;
+}
+.legs small {
+  color: var(--muted);
+}
+.state {
+  color: var(--good);
+}
+.state.changed {
+  color: var(--orange);
+}
+.hunk {
+  margin: 0 8px 6px;
+  border: 1px solid var(--line);
+}
+.hunk > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: #111615;
+}
+.hunk > button .line-no {
+  width: 48px;
+}
+.hunk > button .icon {
+  width: 13px;
+  height: 13px;
+  margin-left: auto;
+  color: var(--muted);
+}
+.hunk pre {
+  overflow-x: auto;
+  padding: 2px 0;
+  font: 11px/16px var(--mono);
+  scrollbar-width: thin;
+}
+.hunk pre div {
+  width: max-content;
+  min-width: 100%;
+  padding: 0 6px;
+  color: #a9b8b4;
+}
+.hunk pre .plus {
+  background: #0f3324;
+  color: #b9f5d3;
+}
+.hunk pre .minus {
+  background: #3a1a19;
+  color: #ffc9c4;
+}
+.report {
+  margin: 0 8px 8px;
+  border: 1px solid var(--edge);
+}
+.report header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 2px 8px;
+}
+.report header .cell {
+  margin-left: auto;
+}
+.report p {
+  padding: 0 8px 4px;
+}

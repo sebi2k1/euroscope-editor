@@ -1,0 +1,141 @@
+.stage:has(.time-bar) {
+  --below: 32px;
+}
+.time-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 4px;
+  border-top: 1px solid #2c6a5d;
+  background: var(--shade);
+  container-type: inline-size;
+  font-family: var(--mono);
+}
+.time-bar output {
+  min-width: 48px;
+  color: #fff;
+  text-align: right;
+}
+.time-bar .why {
+  color: var(--muted);
+}
+.time-bar .choices {
+  flex-wrap: nowrap;
+}
+/* The keys still work when there is no room. */
+@container (max-width: 440px) {
+  .time-bar > span:not(.why),
+  .time-bar .choices {
+    display: none;
+  }
+}
+.times {
+  --thumb: 9px;
+  flex: 1;
+  position: relative;
+  height: 100%;
+  min-width: 60px;
+}
+.times input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.times input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--edge);
+}
+.times input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 17px;
+  margin-top: -7px;
+  background: #fff;
+}
+.times input::-moz-range-track {
+  height: 3px;
+  background: var(--edge);
+}
+.times input::-moz-range-thumb {
+  width: var(--thumb);
+  height: 17px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+/* Over the line someone lands, and under it someone takes off. */
+.marks i {
+  position: absolute;
+  top: 4px;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--at) - 1px);
+  width: 2px;
+  height: 8px;
+  background: var(--arrival);
+}
+.marks .close {
+  background: var(--bad);
+}
+.marks .departure {
+  top: 19px;
+  background: var(--departure);
+}
+.columns.landings,
+.landings button {
+  grid-template-columns: 40px 68px 54px minmax(0, 1fr) 58px;
+}
+.columns.landings {
+  display: grid;
+  gap: 6px;
+}
+.landings :nth-child(n + 4) {
+  justify-content: flex-end;
+  text-align: right;
+}
+.landings button > .gap {
+  color: #fff;
+}
+.landings button > .range {
+  color: var(--muted);
+}
+.landings .close > .gap {
+  color: var(--bad);
+  font-weight: 700;
+}
+.landings .maybe > .range {
+  color: var(--warn);
+}
+.leaving button {
+  grid-template-columns: 40px 68px 38px 30px minmax(0, 1fr) 14px;
+}
+.leaving button > .wide {
+  grid-column: 4 / -1;
+}
+:is(.landings, .leaving) button > span:first-child {
+  color: var(--text);
+}
+:is(.landings, .leaving) .arrival {
+  color: var(--arrival);
+}
+:is(.landings, .leaving) .departure {
+  color: var(--departure);
+}
+.leaving .icon {
+  color: var(--good);
+}
+.leaving .maybe .icon,
+.leaving li p {
+  color: var(--warn);
+}
+.leaving li p {
+  padding: 0 8px 5px 54px;
+}

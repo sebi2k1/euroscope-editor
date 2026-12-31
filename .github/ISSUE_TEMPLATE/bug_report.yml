@@ -1,0 +1,48 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach files of a nav package that isn't public**, not even single lines. Try to show the problem with the
+        example airport (**Open → Example airport**), or change the names and positions in the lines that you quote.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      placeholder: |
+        1. Open …
+        2. Click …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Pictures help. Lines from the browser's console (F12) too.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Chrome 151 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: files
+    attributes:
+      label: Were your files damaged?
+      options:
+        - "No"
+        - Yes, a saved file has changes that I didn't make
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Nav data
+      options:
+        - label: Nothing in this report comes from a nav package that isn't public
+          required: true

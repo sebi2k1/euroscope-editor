@@ -1,0 +1,116 @@
+.app {
+  height: 100%;
+  display: grid;
+  grid-template: 42px minmax(0, 1fr) 24px / 248px minmax(0, 1fr) 336px;
+  grid-template-areas: "bar bar bar" "left stage right" "status status status";
+}
+.app.bare {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template-areas: "stage";
+}
+.bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  padding: 1px;
+  background: var(--bar);
+  box-shadow: 0 1px 0 var(--groove);
+  min-width: 0;
+}
+.bar .tools {
+  display: flex;
+  margin: 0 6px;
+}
+.bar .cell .icon {
+  width: 19px;
+  height: 19px;
+}
+.grow {
+  flex: 1;
+}
+.files {
+  display: grid;
+  align-content: center;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid;
+  border-color: #2c6a5d var(--groove) var(--groove) #1d5548;
+  background: var(--shade);
+  font: 11px/16px var(--mono);
+  white-space: nowrap;
+}
+.files b {
+  color: var(--muted);
+  font-weight: 400;
+}
+.files .changed {
+  color: var(--orange);
+}
+.files .none {
+  color: var(--muted);
+}
+.picker-field {
+  flex: 0 1 auto;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  height: 40px;
+  min-width: 0;
+  padding: 0 3px;
+  border: 1px solid;
+  border-color: #2c6a5d var(--groove) var(--groove) #1d5548;
+}
+.picker-field .caption {
+  padding-left: 4px;
+  color: #c9dad5;
+}
+.picker-field select {
+  width: calc(var(--longest) * 1ch + 30px);
+  height: 21px;
+  max-width: 170px;
+  padding: 0 4px;
+  border: 0;
+  background: var(--bar);
+  color: #fff;
+  font: 14px var(--mono);
+  text-overflow: ellipsis;
+}
+.picker-field select:hover {
+  background: var(--lit);
+}
+option {
+  background: #14181a;
+  color: var(--text);
+  font: 13px var(--mono);
+}
+optgroup {
+  background: #14181a;
+  color: var(--muted);
+  font: 11px Arial, "Liberation Sans", Helvetica, sans-serif;
+}
+.menu > div {
+  inset: 41px auto auto 0;
+  margin: 0;
+  padding: 0;
+  min-width: 220px;
+  max-width: 460px;
+  border: 1px solid var(--edge);
+  background: var(--shade);
+  color: inherit;
+}
+.menu > div button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  border-width: 0 0 1px;
+  background: none;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu p {
+  padding: 8px 8px 3px;
+  color: var(--muted);
+}

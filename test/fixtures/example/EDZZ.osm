@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="none, it was made up">
+<note>EDZZ Musterhafen, a fictional airport. Nothing of it is in OpenStreetMap. Free to use, not for navigation.</note>
+<meta osm_base="2026-12-01T08:00:00Z"/>
+  <node id="-101" lat="55.2000000" lon="5.4000000"/>
+  <node id="-102" lat="55.2017158" lon="5.4170127"/>
+  <node id="-103" lat="55.2020277" lon="5.4201059"/>
+  <node id="-104" lat="55.2023397" lon="5.4231991"/>
+  <node id="-105" lat="55.2040555" lon="5.4402118"/>
+  <node id="-106" lat="55.1983192" lon="5.4005181"/>
+  <node id="-107" lat="55.1993175" lon="5.4104164"/>
+  <node id="-108" lat="55.1997231" lon="5.4144376"/>
+  <node id="-109" lat="55.2003470" lon="5.4206240"/>
+  <node id="-110" lat="55.2012829" lon="5.4299037"/>
+  <node id="-111" lat="55.2013765" lon="5.4308316"/>
+  <node id="-112" lat="55.2023747" lon="5.4407299"/>
+  <node id="-113" lat="55.1992039" lon="5.4002454">
+    <tag k="aeroway" v="holding_position"/>
+    <tag k="holding_position:type" v="runway"/>
+    <tag k="ref" v="A1"/>
+  </node>
+  <node id="-114" lat="55.1995880" lon="5.4112898"/>
+  <node id="-115" lat="55.2004517" lon="5.4126183">
+    <tag k="aeroway" v="holding_position"/>
+    <tag k="holding_position:type" v="runway"/>
+    <tag k="ref" v="A2"/>
+  </node>
+  <node id="-116" lat="55.2013205" lon="5.4149020"/>
+  <node id="-117" lat="55.2007893" lon="5.4204877">
+    <tag k="aeroway" v="holding_position"/>
+    <tag k="holding_position:type" v="ILS"/>
+    <tag k="ref" v="A3"/>
+  </node>
+  <node id="-118" lat="55.2012316" lon="5.4203513">
+    <tag k="aeroway" v="holding_position"/>
+    <tag k="holding_position:type" v="runway"/>
+    <tag k="ref" v="A3"/>
+  </node>
+  <node id="-119" lat="55.2014598" lon="5.4298491"/>
+  <node id="-120" lat="55.2020115" lon="5.4280844">
+    <tag k="aeroway" v="holding_position"/>
+    <tag k="holding_position:type" v="runway"/>
+    <tag k="ref" v="A4"/>
+  </node>
+  <node id="-121" lat="55.2023812" lon="5.4254189"/>
+  <node id="-122" lat="55.2032593" lon="5.4404572">
+    <tag k="aeroway" v="holding_position"/>
+    <tag k="holding_position:type" v="runway"/>
+    <tag k="ref" v="A5"/>
+  </node>
+  <node id="-123" lat="55.1987500" lon="5.4147376"/>
+  <node id="-124" lat="55.1989060" lon="5.4162842"/>
+  <node id="-125" lat="55.1990776" lon="5.4179855"/>
+  <node id="-126" lat="55.1992491" lon="5.4196867"/>
+  <node id="-127" lat="55.1994207" lon="5.4213880"/>
+  <node id="-128" lat="55.1996391" lon="5.4235532"/>
+  <node id="-129" lat="55.1998107" lon="5.4252545"/>
+  <node id="-130" lat="55.1999822" lon="5.4269558"/>
+  <node id="-131" lat="55.2003098" lon="5.4302036"/>
+  <node id="-132" lat="55.1995137" lon="5.4304491"/>
+  <node id="-133" lat="55.1988944" lon="5.4306400"/>
+  <node id="-134" lat="55.1982691" lon="5.4164805"/>
+  <node id="-135" lat="55.1984406" lon="5.4181818"/>
+  <node id="-136" lat="55.1986122" lon="5.4198831"/>
+  <node id="-137" lat="55.1987838" lon="5.4215843"/>
+  <node id="-138" lat="55.1994398" lon="5.4238379"/>
+  <node id="-139" lat="55.1990240" lon="5.4239661"/>
+  <node id="-140" lat="55.1991737" lon="5.4254509"/>
+  <node id="-141" lat="55.1993453" lon="5.4271521"/>
+  <node id="-142" lat="55.1996260" lon="5.4315626"/>
+  <node id="-143" lat="55.1990067" lon="5.4317535"/>
+  <node id="-144" lat="55.1990259" lon="5.4138552"/>
+  <node id="-145" lat="55.2008352" lon="5.4317958"/>
+  <node id="-146" lat="55.1987122" lon="5.4324503"/>
+  <node id="-147" lat="55.1985094" lon="5.4304397"/>
+  <node id="-148" lat="55.1992878" lon="5.4301998"/>
+  <node id="-149" lat="55.1976813" lon="5.4142697"/>
+  <node id="-150" lat="55.1975036" lon="5.4163976"/>
+  <node id="-151" lat="55.1988295" lon="5.4295437"/>
+  <node id="-152" lat="55.1982545" lon="5.4297210"/>
+  <node id="-153" lat="55.1977397" lon="5.4246172"/>
+  <node id="-154" lat="55.1975186" lon="5.4246854"/>
+  <node id="-155" lat="55.1972066" lon="5.4215921"/>
+  <node id="-156" lat="55.1974278" lon="5.4215240"/>
+  <node id="-157" lat="55.1969286" lon="5.4165748"/>
+  <node id="-158" lat="55.2005906" lon="5.4329875"/>
+  <node id="-159" lat="55.2007309" lon="5.4343795"/>
+  <node id="-160" lat="55.2000233" lon="5.4345977"/>
+  <node id="-161" lat="55.1998829" lon="5.4332057"/>
+  <way id="-201">
+    <nd ref="-101"/>
+    <nd ref="-102"/>
+    <nd ref="-103"/>
+    <nd ref="-104"/>
+    <nd ref="-105"/>
+    <tag k="aeroway" v="runway"/>
+    <tag k="ref" v="08/26"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="-202">
+    <nd ref="-106"/>
+    <nd ref="-107"/>
+    <nd ref="-108"/>
+    <nd ref="-109"/>
+    <nd ref="-110"/>
+    <nd ref="-111"/>
+    <nd ref="-112"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="A"/>
+  </way>
+  <way id="-203">
+    <nd ref="-106"/>
+    <nd ref="-113"/>
+    <nd ref="-101"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="A1"/>
+  </way>
+  <way id="-204">
+    <nd ref="-107"/>
+    <nd ref="-114"/>
+    <nd ref="-115"/>
+    <nd ref="-116"/>
+    <nd ref="-102"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="A2"/>
+  </way>
+  <way id="-205">
+    <nd ref="-109"/>
+    <nd ref="-117"/>
+    <nd ref="-118"/>
+    <nd ref="-103"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="A3"/>
+  </way>
+  <way id="-206">
+    <nd ref="-111"/>
+    <nd ref="-119"/>
+    <nd ref="-120"/>
+    <nd ref="-121"/>
+    <nd ref="-104"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="A4"/>
+  </way>
+  <way id="-207">
+    <nd ref="-112"/>
+    <nd ref="-122"/>
+    <nd ref="-105"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="A5"/>
+  </way>
+  <way id="-208">
+    <nd ref="-108"/>
+    <nd ref="-123"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="B1"/>
+  </way>
+  <way id="-209">
+    <nd ref="-123"/>
+    <nd ref="-124"/>
+    <nd ref="-125"/>
+    <nd ref="-126"/>
+    <nd ref="-127"/>
+    <nd ref="-128"/>
+    <nd ref="-129"/>
+    <nd ref="-130"/>
+    <nd ref="-131"/>
+    <tag k="aeroway" v="taxilane"/>
+    <tag k="ref" v="B"/>
+  </way>
+  <way id="-210">
+    <nd ref="-110"/>
+    <nd ref="-131"/>
+    <nd ref="-132"/>
+    <nd ref="-133"/>
+    <tag k="aeroway" v="taxiway"/>
+    <tag k="ref" v="C"/>
+  </way>
+  <way id="-211">
+    <nd ref="-124"/>
+    <nd ref="-134"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="1"/>
+  </way>
+  <way id="-212">
+    <nd ref="-125"/>
+    <nd ref="-135"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="2"/>
+  </way>
+  <way id="-213">
+    <nd ref="-126"/>
+    <nd ref="-136"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="3"/>
+  </way>
+  <way id="-214">
+    <nd ref="-127"/>
+    <nd ref="-137"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="4"/>
+  </way>
+  <way id="-215">
+    <nd ref="-128"/>
+    <nd ref="-138"/>
+    <nd ref="-139"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="5"/>
+  </way>
+  <way id="-216">
+    <nd ref="-129"/>
+    <nd ref="-140"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="6"/>
+  </way>
+  <way id="-217">
+    <nd ref="-130"/>
+    <nd ref="-141"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="7"/>
+  </way>
+  <way id="-218">
+    <nd ref="-132"/>
+    <nd ref="-142"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="9"/>
+  </way>
+  <way id="-219">
+    <nd ref="-133"/>
+    <nd ref="-143"/>
+    <tag k="aeroway" v="parking_position"/>
+    <tag k="ref" v="10"/>
+  </way>
+  <way id="-220">
+    <nd ref="-144"/>
+    <nd ref="-145"/>
+    <nd ref="-146"/>
+    <nd ref="-147"/>
+    <nd ref="-148"/>
+    <nd ref="-149"/>
+    <nd ref="-144"/>
+    <tag k="aeroway" v="apron"/>
+    <tag k="surface" v="concrete"/>
+  </way>
+  <way id="-221">
+    <nd ref="-150"/>
+    <nd ref="-151"/>
+    <nd ref="-152"/>
+    <nd ref="-153"/>
+    <nd ref="-154"/>
+    <nd ref="-155"/>
+    <nd ref="-156"/>
+    <nd ref="-157"/>
+    <nd ref="-150"/>
+    <tag k="aeroway" v="terminal"/>
+    <tag k="building" v="yes"/>
+    <tag k="name" v="Terminal"/>
+  </way>
+  <way id="-222">
+    <nd ref="-158"/>
+    <nd ref="-159"/>
+    <nd ref="-160"/>
+    <nd ref="-161"/>
+    <nd ref="-158"/>
+    <tag k="building" v="hangar"/>
+    <tag k="name" v="Hangar 1"/>
+  </way>
+</osm>

@@ -1,0 +1,356 @@
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--groove);
+  background: var(--bar);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover:not(:disabled, [aria-disabled]) {
+  background: var(--lit);
+}
+:disabled,
+[aria-disabled="true"] {
+  cursor: default;
+}
+fieldset {
+  display: contents;
+}
+button:disabled > *,
+[aria-disabled="true"] > * {
+  opacity: 0.38;
+}
+select,
+textarea,
+input:not([type="checkbox"], [type="radio"], [type="color"]) {
+  height: 24px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 1px solid #39403f;
+  background: var(--field);
+  font-family: var(--mono);
+}
+textarea {
+  display: block;
+  height: auto;
+  min-height: 24px;
+  padding-block: 3px;
+  field-sizing: content;
+  resize: none;
+  overflow-wrap: anywhere;
+}
+:is(select, textarea, input):disabled {
+  color: var(--muted);
+}
+::placeholder {
+  color: #7f918c;
+  opacity: 1;
+}
+/* A field with a list to choose from. */
+.entry {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+.entry input {
+  flex: 1;
+  padding-right: 18px;
+}
+.entry button {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--edge);
+}
+.entry button .icon {
+  width: 10px;
+  height: 10px;
+}
+.options {
+  inset: auto;
+  width: calc(var(--longest) * 1ch + 46px);
+  max-width: 320px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--edge);
+  background: #14181a;
+  color: var(--text);
+  font: 12px var(--mono);
+  scrollbar-color: #2c6a5d transparent;
+  scrollbar-width: thin;
+}
+.options li {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: default;
+}
+.options li:hover {
+  background: var(--shade);
+}
+.options li span {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--muted);
+}
+.options [aria-selected="true"] {
+  background: var(--lit);
+  box-shadow: inset 2px 0 0 var(--orange);
+  color: #fff;
+}
+/* The browser's own lists begin as a white window. These are drawn by the page, where browsers can do that. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    position: relative;
+    align-items: center;
+    overflow: clip;
+    white-space: nowrap;
+  }
+  /* The arrow, and before it a long name fades out. */
+  select::picker-icon {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 26px;
+    background:
+      linear-gradient(to top right, transparent 50%, var(--edge) 50%) 13px 50% / 3px 5px no-repeat,
+      linear-gradient(to top left, transparent 50%, var(--edge) 50%) 16px 50% / 3px 5px no-repeat;
+    background-color: inherit;
+    mask: linear-gradient(to right, transparent, #000 10px);
+  }
+  ::picker(select) {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--edge);
+    border-radius: 0;
+    background: #14181a;
+    scrollbar-color: #2c6a5d transparent;
+    scrollbar-width: thin;
+  }
+  select:open {
+    border-color: var(--orange);
+  }
+  optgroup {
+    padding-top: 5px;
+  }
+  option {
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: 0;
+  }
+  option::checkmark {
+    display: none;
+  }
+  option:hover {
+    background: var(--shade);
+  }
+  option:focus {
+    outline: none;
+    background: var(--lit);
+  }
+  option:checked {
+    box-shadow: inset 2px 0 0 var(--orange);
+    color: #fff;
+  }
+}
+input[type="checkbox"] {
+  accent-color: #1a8a73;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  flex: none;
+}
+input[type="color"],
+.swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: none;
+  cursor: pointer;
+}
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+}
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -1px;
+}
+.link {
+  display: inline;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--orange);
+  text-decoration: underline;
+}
+.link:hover:not(:disabled) {
+  background: none;
+  color: #fff;
+}
+
+/* A cell of the bar: symbol above, short word below. */
+.cell {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 42px;
+  height: 40px;
+  padding: 0 5px;
+  border: 1px solid;
+  border-color: #2c6a5d var(--groove) var(--groove) #1d5548;
+  background: var(--bar);
+  color: #fff;
+}
+.cell:hover:not([aria-disabled]) {
+  background: var(--lit);
+}
+.cell[aria-pressed="true"],
+.cell[aria-selected="true"],
+.cell:has(+ :popover-open) {
+  border-color: var(--orange);
+  background: var(--lit);
+}
+.cell.alert:not([aria-disabled]) {
+  color: var(--orange);
+}
+.cell[aria-busy] > * {
+  opacity: 1;
+}
+.cell[aria-busy] .icon {
+  color: var(--orange);
+  animation: turn 1s linear infinite;
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell[aria-busy] .icon {
+    animation: none;
+  }
+}
+.cell.danger:not([aria-disabled]):hover {
+  color: var(--bad);
+}
+.caption {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  min-width: 14px;
+  padding: 0 3px;
+  background: var(--orange);
+  color: #000;
+  font: 700 10px/13px var(--mono);
+  text-align: center;
+}
+.badge.error {
+  background: var(--bad);
+}
+.badge.warning {
+  background: var(--warn);
+}
+/* Without a word under it, a cell is as high as a field. */
+.cell:not(:has(.caption)) {
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+}
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+}
+.window .cells .cell:has(.caption) {
+  height: 36px;
+  min-width: 52px;
+}
+
+/* One of several. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+}
+.choices > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 7px;
+  margin: 0 -1px -1px 0;
+  border: 1px solid #2c6a5d;
+  background: var(--shade);
+  color: #fff;
+  font-family: var(--mono);
+  cursor: pointer;
+  position: relative;
+}
+.choices > :hover {
+  background: var(--lit);
+}
+.choices > :is(:has(:checked), [aria-pressed="true"]) {
+  z-index: 1;
+  border-color: var(--orange);
+  background: var(--lit);
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices > :has(:focus-visible) {
+  outline: 2px solid var(--orange);
+  z-index: 2;
+}

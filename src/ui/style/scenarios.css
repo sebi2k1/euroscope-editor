@@ -1,0 +1,100 @@
+.planes button {
+  grid-template-columns: 72px 30px 38px minmax(0, 1fr) 34px;
+}
+.planes button > span.departure {
+  color: var(--departure);
+}
+.planes button > span.arrival {
+  color: var(--arrival);
+}
+.planes button > span.vehicle {
+  color: var(--vehicle);
+}
+.like {
+  background: var(--shade);
+  border-color: #2c6a5d;
+  padding: 0 6px;
+  font-family: var(--mono);
+}
+.form.first {
+  padding-top: 8px;
+}
+.setup {
+  padding: 4px 8px;
+}
+.setup li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  font-family: var(--mono);
+}
+.setup li > span:first-child {
+  flex: none;
+  min-width: 64px;
+}
+.setup li > .wide {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.setup li > :is(input, .entry) {
+  flex: 1 1 60px;
+}
+.whose {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 8px;
+  color: var(--muted);
+}
+.whose > span {
+  flex: 1;
+}
+.whose b {
+  color: var(--text);
+  font-weight: 400;
+}
+.speeds {
+  width: 100%;
+  padding: 0 8px;
+  border-spacing: 4px 0;
+  font-family: var(--mono);
+}
+.speeds th {
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+}
+.speeds thead th {
+  height: 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.speeds td {
+  height: 26px;
+}
+.speeds input {
+  width: 100%;
+}
+/* Those that it doesn't fly here. */
+.speeds.arrival :is(.climb, .cruise) input,
+.speeds.departure .descent input {
+  color: var(--muted);
+}
+.adding,
+.choices.add {
+  padding: 0 8px 8px;
+}
+.adding {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.adding select {
+  flex: 1 1 120px;
+}
