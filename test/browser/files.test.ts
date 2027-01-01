@@ -79,6 +79,17 @@ test('a preview inside another page shows the example and says that it can’t o
   await page.context().close();
 });
 
+test('a phone is told that the page needs a desktop browser, whichever way it is held', async () => {
+  for (const [width, height] of [[390, 760], [844, 340]]) {
+    const context = await session.browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(session.url);
+    await page.getByText('Needs a desktop browser').waitFor();
+    assert.equal(await page.getByRole('button').count(), 0);
+    await context.close();
+  }
+});
+
 test('a folder dropped on the page opens, and changes that lie in it are not applied by themselves', async () => {
   const { page, errors } = await newPage(session);
   const stray = join(dir, 'EDZZ/old.patch');

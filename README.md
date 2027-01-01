@@ -18,8 +18,8 @@ Nothing is uploaded.
 
 ## Start
 
-Open [the editor](https://sebi2k1.github.io/euroscope-editor/) in Chrome or Edge. **Example** shows it without any files of
-your own.
+On a computer, open [the editor](https://sebi2k1.github.io/euroscope-editor/) in Chrome or Edge. **Example** shows it without
+any files of your own. It doesn’t work on phones.
 
 It also works without the internet: right-click
 [the page as a file](https://sebi2k1.github.io/euroscope-editor/euroscope-ground-editor.html), choose **Save link as** and
