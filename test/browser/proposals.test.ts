@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import type { Page } from 'playwright-core';
+import { formatCoord } from '../../src/core/geo/notation.ts';
 import { routeText, type Plane } from '../../src/core/scenario/scenario.ts';
 import { airlineOf, servicesAt } from '../../src/core/traffic/airlines.ts';
-import { parkedAt } from '../../src/core/traffic/parking.ts';
+import { parkAt, parkedAt } from '../../src/core/traffic/parking.ts';
 import { latin1, openScenario, textOf } from '../helpers.ts';
-import { between, click, ESE, FILES, readFile, save, setField, start, type Session } from './browser.ts';
+import { between, click, ESE, FILES, pixel, readFile, save, setField, start, type Session } from './browser.ts';
 import { ALL, openTraffic, plane, point, row, saved, SCENARIO, taxis } from './traffic.ts';
 
 /** New traffic that the app proposes, at the example airport under the name of one whose traffic it knows. */
@@ -38,6 +39,15 @@ const KNOWN = {
   'EDZZ/NavData/airway.txt': latin1([...airway('Z10', ['OSTRA', 'MITTA', 'FERNA']), ...airway('Z50', ['HAFEN', 'SUDEN'])].join('\r\n')),
 };
 const services = servicesAt('EDDN');
+const leadIn = (stand: string) => taxis.find((t) => t.end === stand)!;
+/** Ground Radar's list of two stands. The first one has this line. */
+function standList(line: string): Uint8Array<ArrayBuffer> {
+  const around = (stand: string) => {
+    const { lat, lon } = parkAt(leadIn(stand), 15)!.at;
+    return `STAND:EDDN:${stand.slice(1)}:${formatCoord(lat, 'lat')}:${formatCoord(lon, 'lon')}:20`;
+  };
+  return latin1([around('G3'), line, around('G4'), 'USE:A', 'CODE:C'].join('\r\n'));
+}
 
 let session: Session;
 before(async () => {
@@ -72,7 +82,7 @@ test('a new departure is a flight that could be real, and another one with a cli
   assert.equal(await chosen(page, 'SID'), 'Any · OSTRA1W');
   await setField(page, 'Aircraft type', 'A333');
   const callsign = await page.getByLabel('Callsign').inputValue();
-  await click(page, taxis.find((t) => t.end === 'G3')!.pts[1]);
+  await click(page, leadIn('G3').pts[1]);
   await page.getByRole('heading', { name: callsign }).waitFor();
   const { plane: at, gone, come } = await saved(page, KNOWN);
   const p = at(callsign);
@@ -85,11 +95,53 @@ test('a new departure is a flight that could be real, and another one with a cli
   await page.context().close();
 });
 
+test('a new departure suits the stand under the pointer, by the list that the profile names', async () => {
+  const types = (Wingspan: number) => latin1(JSON.stringify([{ ICAO: 'A388', Wingspan, Use: 'A' }]));
+  const page = await openTraffic(session, {
+    ...KNOWN,
+    'EDZZ/TWR.prf': latin1('Plugins\tPlugin0\t\\EDZZ\\Plugins\\NIGHT\\GRplugin.dll\r\n'),
+    'EDZZ/Plugins/NIGHT/GRpluginStands.txt': standList('CALLSIGN:WZZ'),
+    'EDZZ/Plugins/NIGHT/ICAO_Aircraft.json': types(79.8),
+    'EDZZ/Plugins/DAY/GRpluginStands.txt': standList('CALLSIGN:KLM'),
+    'EDZZ/Plugins/DAY/ICAO_Aircraft.json': types(30),
+  });
+  const stand = page.locator('.field', { has: page.getByText('Stand', { exact: true }) }).locator('.control');
+  const pointAt = async (name: string) => page.mouse.move(...(await pixel(page, leadIn(name).pts[1])));
+  const add = page.getByRole('button', { name: 'Add a departure' });
+  await add.click();
+  assert.equal(await stand.innerText(), 'Any');
+  const anywhere = await proposed(page);
+  await pointAt('G4');
+  await stand.getByText('G4 · airliners · code C').waitFor();
+  assert.deepEqual(await proposed(page), anywhere, 'it suits this stand');
+  await pointAt('G3');
+  await stand.getByText('G3 · WZZ').waitFor();
+  const [callsign] = await proposed(page);
+  assert.match(callsign!, /^WZZ/);
+  await page.mouse.wheel(0, -100);
+  assert.equal(await stand.innerText(), 'G3 · WZZ', 'the pointer is still there');
+  await click(page, leadIn('G3').pts[1]);
+  await page.getByRole('heading', { name: callsign! }).waitFor();
+  await page.getByRole('button', { name: 'Make it another flight' }).click();
+  await page.getByRole('heading', { name: callsign! }).waitFor({ state: 'detached' });
+  const { s } = await saved(page, KNOWN);
+  assert.match(s.planes.find((p) => parkedAt(p, taxis)?.piece.end === 'G3')!.callsign, /^WZZ/, 'another flight for the same stand');
+
+  await add.click();
+  await setField(page, 'Aircraft type', 'A388');
+  await pointAt('G4');
+  await stand.getByText('G4 · code C · airliners').waitFor();
+  assert.equal(await stand.locator('.unmet').innerText(), 'code C', 'what was asked for is too large');
+  await page.getByRole('heading', { name: 'New departure' }).hover();
+  await stand.getByText('Any').waitFor();
+  await page.context().close();
+});
+
 test('without a SID, a new departure doesn’t fly the way of the similar flight', async () => {
   const page = await openTraffic(session, { ...KNOWN, [ESE]: latin1(textOf(FILES[ESE]).replaceAll('EDZZ', 'EDDN').replace(/^SID:.*\r?\n/gm, '')) });
   await page.getByRole('button', { name: 'Add a departure' }).click();
   const [callsign] = await proposed(page);
-  await click(page, taxis.find((t) => t.end === 'G3')!.pts[1]);
+  await click(page, leadIn('G3').pts[1]);
   const { route, plan } = (await saved(page, KNOWN)).plane(callsign!);
   assert.deepEqual([route, plan?.route], [null, '']);
   await page.context().close();

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
  * Each repository is pinned to a commit, so that the tests mean the same next year. Only the files the
  * app can open are downloaded. Files that aren't public go into private/, never into this list.
  */
-const FILES = ['*.ese', '*.sct', '*.asr', '*.prf', 'GRpluginMaps*.txt', 'TopSkyMaps.txt', 'TopSkySettings.txt', 'TopSkySymbols.txt', '[Ss]ymbology*.txt', 'SYMBOLOGY*.txt'];
+const FILES = ['*.ese', '*.sct', '*.asr', '*.prf', 'GRpluginMaps*.txt', 'GRpluginStands.txt', 'TopSkyMaps.txt', 'TopSkySettings.txt', 'TopSkySymbols.txt', '[Ss]ymbology*.txt', 'SYMBOLOGY*.txt'];
 const SOURCES: [repository: string, commit: string, files?: string[]][] = [
   ['philsjh/vateir-sector-file', '5f8df5b8c6711b567cc6ea4d39de700039a8e286'],
   ['tokyo-es-team/tokyo-es', '3f213233c15f39bfb120101ee03a4ec7c3da3bf4'],
@@ -18,8 +18,12 @@ const SOURCES: [repository: string, commit: string, files?: string[]][] = [
   ['VATGER-Nav/edgg-package', 'a63270ee01ae78a55392ed490db39e1cf481a855'],
   ['VATGER-Nav/edww-package', '45e84ea2d16bade2529f0b5d157ac859e97bb022'],
   ['Vatsim-Scandinavia/esaa-sectorfile', '9baf2aad076cb0d6a5277f901358e47fe268efba'],
-  // Scenarios for the simulator, and EuroScope's tables of points and airways to fly them with.
-  ['Vatsim-Scandinavia/ekdk-sectorfiles', '1616545da937fb6172c966236dbdeece5a17e61a', ['/Sweatbox/**/*.txt', '/EKDK/NavData/isec.txt', '/EKDK/NavData/airway.txt']],
+  // Scenarios for the simulator, EuroScope's tables of points and airways to fly them with, and the stands and aircraft types of Ground Radar.
+  [
+    'Vatsim-Scandinavia/ekdk-sectorfiles',
+    '1616545da937fb6172c966236dbdeece5a17e61a',
+    ['/Sweatbox/**/*.txt', ...['isec.txt', 'airway.txt'].map((name) => `/EKDK/NavData/${name}`), ...['GRpluginStands.txt', 'GRpluginOperatorInfo.txt', 'ICAO_Aircraft.json'].map((name) => `/EKDK/Plugins/GRplugin/${name}`)],
+  ],
   ['N28888/sweatbox-files', 'cbf9c4cf7870fbcd4eca30e7ade6de7b196893af', ['*.txt']],
   ['Kaskobiii/saaman', '0e01baf7b2e3819288baffd7ca7956cedc32b49f', ['/scenarios/*.txt']],
   ['StevePirateX/atc-scenarios', '94decff0e818e6259b1bc134ba19b857a69011c9', ['*.txt']],

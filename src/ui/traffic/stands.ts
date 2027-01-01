@@ -1,6 +1,8 @@
 import type { LatLon } from '../../core/geo/coords.ts';
 import { inOrder } from '../../core/lists.ts';
+import type { Stand } from '../../core/plugins/stands.ts';
 import type { Plane } from '../../core/scenario/scenario.ts';
+import type { Taxi } from '../../core/sector/ese.ts';
 import * as parking from '../../core/traffic/parking.ts';
 import { app } from '../app.ts';
 import { taxis } from './airport.ts';
@@ -19,3 +21,6 @@ export const parkedAt = (p: Plane) => kept(`parked ${p.id}`, () => (onGround(p) 
 export const standing = (): Map<string, Plane[]> => kept('standing', () => Map.groupBy(app.scenarios.traffic!.planes.filter(parkedAt), (p) => parkedAt(p)!.piece.end));
 /** How far before the ends the aircraft here stand. */
 export const usualGap = (): number => kept('gap', () => parking.usualGap(app.scenarios.traffic!.planes.filter(onGround), taxis()));
+
+/** What Ground Radar knows about the stand that a line leads to. */
+export const listedStand = (leadIn: Taxi): Stand | undefined => kept(`stand ${leadIn.id}`, () => parking.listedStand(leadIn, app.tables.stands?.stands ?? []));

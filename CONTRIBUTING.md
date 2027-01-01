@@ -59,7 +59,7 @@ in `src/core`. What is on `main` and passes the tests goes online by itself, at 
 | `geo` | Places, distances, lines and areas |
 | `sector` | The `.ese` and the `.sct`: reading, the ground network, routes, checks and edits |
 | `screens` | Screens (`.asr`), profiles (`.prf`) and symbology |
-| `plugins` | The maps of Ground Radar and TopSky |
+| `plugins` | The maps of Ground Radar and TopSky, and Ground Radar's stands and aircraft types |
 | `osm` | OpenStreetMap: reading, comparing and taking over |
 | `scenario` | Scenarios: reading, checks and edits, flight plans and the speeds of aircraft |
 | `simulation` | How aircraft fly, land one behind the other and take off in between |

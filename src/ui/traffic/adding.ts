@@ -12,8 +12,9 @@ import { draftSid, draftWay, likeArrival, likeDeparture, newArrival, newDepartur
 import { change, setPlanes } from './edits.ts';
 import type { Placement } from './placing.ts';
 import { flownBy, hasLanded, procedureOf, roleOf, sidFor } from './planes.ts';
-import { isTrafficKnown, proposalFor } from './proposals.ts';
+import { isTrafficKnown, otherEnd, proposalFor } from './proposals.ts';
 import { openRunway, withNewSid, withNewStar } from './routing.ts';
+import { parkedAt } from './stands.ts';
 
 /** New flights: as they are proposed, or else as they were typed, and in the rest like one that is there already. */
 
@@ -21,8 +22,9 @@ type NewPlane = Partial<PlaneValues> & { callsign: string };
 
 export function addDeparture(at: Placement): void {
   const { departure } = app.drafts;
-  const like = likeDeparture();
-  if (add(like, at, { start: departure.start ?? 0, ...departureValues(like) })) app.drafts.departure = { ...departure, ...NEW_FLIGHT };
+  const proposal = newDeparture(at.leadIn);
+  const like = likeDeparture(proposal);
+  if (add(like, at, { start: departure.start ?? 0, ...departureValues(proposal, like) })) app.drafts.departure = { ...departure, ...NEW_FLIGHT };
 }
 
 export function addArrival(at: Placement): void {
@@ -35,8 +37,8 @@ export function addArrival(at: Placement): void {
   if (add(like, at, { start, route: at.route ?? [], ...request, ...arrivalValues(like, landed) })) app.drafts.arrival = { ...arrival, ...NEW_FLIGHT, altitude: null };
 }
 
-function departureValues(like: Plane | undefined): NewPlane {
-  const [proposal, sid] = [newDeparture(), draftSid()];
+function departureValues(proposal: Proposal | undefined, like: Plane | undefined): NewPlane {
+  const sid = draftSid();
   return proposal ? proposedValues(proposal, 'departure', like) : typedValues(app.drafts.departure.wishes, 'departure', like, sid && withNewSid(like, sid));
 }
 
@@ -105,13 +107,14 @@ function usualPilot(): string {
 
 export const canRenew = (p: Plane): boolean => isTrafficKnown() && procedureOf(p) !== undefined;
 
-/** Makes each of them another flight over the same SID or STAR. */
+/** Makes each of them another flight over the same SID or STAR, and one that suits the same stand. */
 export const renew = (planes: readonly Plane[]): void => setPlanes(planes.filter(canRenew), 'Change flight', renewed);
 
 function renewed(p: Plane): NewPlane {
   const role = roleOf(p) === 'departure' ? 'departure' : 'arrival';
   const procedure = procedureOf(p)!;
-  const proposal = proposalFor(role, NEW_FLIGHT, procedure, procedure.runway)!;
+  const refused = [{ callsign: p.callsign, airport: otherEnd(p, role) }];
+  const proposal = proposalFor(role, { ...NEW_FLIGHT, refused }, procedure, procedure.runway, parkedAt(p)?.piece)!;
   const { altitude, route, request } = p;
   return { ...proposedValues(proposal, role, p), ...(altitude > proposal.cruise && upTo(proposal.cruise, { altitude, route, request })) };
 }

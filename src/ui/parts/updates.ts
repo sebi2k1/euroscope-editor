@@ -6,3 +6,10 @@ export function useUpdates(listen: (update: () => void) => () => void): void {
   // Before other effects, because these already change things.
   useLayoutEffect(() => listen(() => setCount((n) => n + 1)), []);
 }
+
+/** Draws a component again whenever something else can be read there, and not with every piece of news. */
+export function useLatest<T>(listen: (update: () => void) => () => void, read: () => T): T {
+  const [value, setValue] = useState(read);
+  useLayoutEffect(() => listen(() => setValue(read)), []);
+  return value;
+}

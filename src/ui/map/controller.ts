@@ -159,7 +159,8 @@ export class Controller {
     const pixels = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 33 : 1);
     app.view.zoomAt(x, y, Math.exp(-pixels / (e.ctrlKey ? 120 : 420)));
     app.redraw();
-    app.pointer.set({ at: app.view.toLatLon(x, y) });
+    // The place under the pointer is the same, but something else can be near enough now.
+    if (!this.#press) this.#mode.hover(x, y, false);
   }
 
   get hasKeyboard(): boolean {

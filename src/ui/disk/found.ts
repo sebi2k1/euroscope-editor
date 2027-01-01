@@ -37,7 +37,8 @@ const KINDS: readonly [pattern: RegExp, kind: FileKind][] = [
   [/grpluginmaps.*\.txt$/i, 'grp'],
   [/^topsky(maps|settings|symbols)\.txt$/i, 'topsky'],
   [/symbology.*\.txt$/i, 'symbology'],
-  [/^(isec|airway|aircraftperformance)\.txt$/i, 'tables'],
+  [/^(isec|airway|aircraftperformance|grpluginstands|grpluginoperatorinfo)\.txt$/i, 'tables'],
+  [/^icao_aircraft\.json$/i, 'tables'],
   [/\.(patch|diff)$/i, 'patch'],
   [/\.(osm|geojson)$/i, 'osm'],
 ];

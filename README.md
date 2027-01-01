@@ -13,7 +13,7 @@ Nothing is uploaded.
 - **Map and screens**: edit regions, geo lines, free texts and colours, with the layers and views of your screens.
 - **OpenStreetMap**: compare the network with it, and take over what is missing.
 - **Scenarios**: add and move traffic with the SIDs and STARs of the package, and play it to see the spacing. At EDDM, EDDP and
-  EDDN, the app proposes flights that could be real.
+  EDDN, the app proposes flights that could be real and fit the stand.
 - **Changes**: saving touches only the lines you changed. Export them, and apply them to the next AeroNav package.
 
 ## Start

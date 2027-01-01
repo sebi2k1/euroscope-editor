@@ -1,4 +1,5 @@
 import { landsOn, type Plane } from '../../core/scenario/scenario.ts';
+import type { Taxi } from '../../core/sector/ese.ts';
 import type { Procedure } from '../../core/sector/procedures.ts';
 import type { ArrivalRoute } from '../../core/traffic/arrival-routes.ts';
 import { similarDeparture } from '../../core/traffic/departures.ts';
@@ -10,7 +11,7 @@ import { isPoint } from './airport.ts';
 import { departureRunways } from './departures.ts';
 import { kept } from './kept.ts';
 import { callsigns, hasLanded, inbound, onGround, roleOf } from './planes.ts';
-import { isTrafficKnown, proposalFor } from './proposals.ts';
+import { fitAt, isTrafficKnown, proposalFor } from './proposals.ts';
 import { wayKey, waysIn } from './ways.ts';
 
 /** What the tools for new traffic will add, by what is filled in so far. */
@@ -25,18 +26,24 @@ export const draftWay = (): ArrivalRoute | undefined => waysIn().find((w) => way
 
 const wishedIn = ({ wishes, refused }: FlightDraft): string => `${Object.values(wishes).join()} ${refused.length}`;
 
-/** Undefined if too little is known here. */
-export function newDeparture(): Proposal | undefined {
+/** At a stand it is the same flight as anywhere else, unless that one doesn't suit the stand. Undefined if too little is known here. */
+export function newDeparture(leadIn: Taxi | undefined): Proposal | undefined {
+  const anywhere = departureFor(undefined);
+  const fit = anywhere && leadIn && fitAt(leadIn, anywhere);
+  return fit && fit.misfit > 0 ? departureFor(leadIn) : anywhere && { ...anywhere, fit };
+}
+
+function departureFor(leadIn: Taxi | undefined): Proposal | undefined {
   const { departure } = app.drafts;
   const [runway, sid] = [draftRunway() ?? '', draftSid()];
-  return kept(`new departure ${runway} ${sid?.id} ${wishedIn(departure)}`, () => proposalFor('departure', departure, sid, runway));
+  return kept(`new departure ${runway} ${sid?.id} ${wishedIn(departure)} ${leadIn?.id}`, () => proposalFor('departure', departure, sid, runway, leadIn));
 }
 
 /** Undefined if too little is known here. */
 export function newArrival(): Proposal | undefined {
   const { arrival } = app.drafts;
   const way = draftWay();
-  return way && kept(`new arrival ${wayKey(way)} ${wishedIn(arrival)}`, () => proposalFor('arrival', arrival, way.star ?? entryOf(way), way.runway));
+  return way && kept(`new arrival ${wayKey(way)} ${wishedIn(arrival)}`, () => proposalFor('arrival', arrival, way.star ?? entryOf(way), way.runway, undefined));
 }
 
 /** The first point of a way that has no STAR, for a flight plan that leads there. */
@@ -49,7 +56,8 @@ function entryOf({ runway, route }: ArrivalRoute): Procedure | undefined {
 const examples = (role: FlightRole): Plane[] => app.scenarios.traffic!.planes.filter((p) => roleOf(p) === role && (!isTrafficKnown() || p.plan?.rules === 'I'));
 
 /** The flight that a new departure is like, in all that isn't said otherwise. */
-export const likeDeparture = (): Plane | undefined => similarDeparture(examples('departure'), draftSid() ?? newDeparture()?.procedure, app.scenarios.procedures.sids);
+export const likeDeparture = (proposal: Proposal | undefined): Plane | undefined =>
+  similarDeparture(examples('departure'), draftSid() ?? proposal?.procedure, app.scenarios.procedures.sids);
 
 /** The flight that a new arrival is like: one on the same way, or else to the same runway, or else any. */
 export function likeArrival(landed: boolean): Plane | undefined {

@@ -12,6 +12,16 @@ export const isIn = ({ south, west, north, east }: Area, { lat, lon }: LatLon): 
 
 export const isOverlapping = (a: Area, b: Area): boolean => a.south <= b.north && a.north >= b.south && a.west <= b.east && a.east >= b.west;
 
+/** Whether a place is inside of an outline. */
+export function isInside(p: LatLon, outline: readonly LatLon[]): boolean {
+  // How often a line from the place to the east crosses it.
+  const crossed = outline.filter((a, i) => {
+    const b = outline.at(i - 1)!;
+    return a.lat > p.lat !== b.lat > p.lat && p.lon < ((b.lon - a.lon) * (p.lat - a.lat)) / (b.lat - a.lat) + a.lon;
+  });
+  return crossed.length % 2 === 1;
+}
+
 /** The area around some places, with this many metres of room on each side. */
 export function areaAround(places: Iterable<LatLon>, room = 0): Area {
   const area = { south: Infinity, west: Infinity, north: -Infinity, east: -Infinity };

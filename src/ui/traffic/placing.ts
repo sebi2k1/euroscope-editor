@@ -16,6 +16,8 @@ export interface Placement extends LatLon {
   altitude: number;
   /** The stand, taxiway or runway it stands on, or the next point it flies to. */
   label: string;
+  /** The line to the stand that it is at. */
+  leadIn?: Taxi;
   /** For an arrival: the points ahead of it, the altitude it goes to by itself, and the metres to go. */
   route?: RoutePoint[];
   request?: Plane['request'];
@@ -60,7 +62,7 @@ const STAND_REACH = 1.6;
 export function onNetwork(at: LatLon, reach: number, near: (t: Taxi) => boolean, runway: string | undefined, heading: number | undefined, noseOut = false): Placement | undefined {
   const pieces = taxis().filter((t) => t.pts.length > 1 && near(t));
   const stand = nearest(standsAt(at, pieces), reach * STAND_REACH);
-  if (stand) return standingOn(stand.on, stand.piece.end, noseOut);
+  if (stand) return { ...standingOn(stand.on, stand.piece.end, noseOut), leadIn: stand.piece };
   const line = nearest(linesAt(at, pieces), reach);
   return line && standingOn(line.on, line.piece.name, !(leadsTo(runway, line.piece) ?? isAhead(heading, line.on)));
 }

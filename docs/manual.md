@@ -87,6 +87,9 @@ open.
 - At EDDM, EDDP and EDDN a new flight has a real airline, type, airport and route already. Type one of them, and the rest is
   made to fit. **Other** proposes another flight, also for an aircraft that is there already. The package needs EuroScope's
   tables `isec.txt` and `airway.txt` for this.
+- If the package has Ground Radar’s list of stands, `GRpluginStands.txt`, a new departure also fits the stand you click:
+  its airline, its size and where it flies to. **Stand** in the form says who the stand under the pointer is for, and marks
+  what the flight doesn’t meet.
 - Drag an aircraft to another stand, or along its way in. The dot in front of it turns it.
 - **Setup** has the runways, controllers, routes to assign, holdings, elevation and METAR.
 - **Checks** finds mistakes such as points that the package no longer has. Some can be on purpose, for the trainee to find, so

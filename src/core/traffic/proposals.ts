@@ -1,13 +1,16 @@
 import type { LatLon } from '../geo/coords.ts';
-import { preferred } from '../lists.ts';
+import { lowest } from '../lists.ts';
+import type { Fleet } from '../plugins/aircraft.ts';
+import type { Stand } from '../plugins/stands.ts';
 import type { Procedure } from '../sector/procedures.ts';
 import type { Airline } from './airlines.ts';
 import type { Airport } from './airports.ts';
 import { trackIn, trackText, trackTo } from './airway-search.ts';
 import { candidatesFor, type Candidate, type Wishes } from './candidates.ts';
 import { cruiseFor } from './cruise.ts';
-import { overGates, type Gate, type TerminalArea } from './gates.ts';
+import { gateFor, suitedTo, type Gate, type TerminalArea } from './gates.ts';
 import { nextCallsign } from './next.ts';
+import { fitOf, type Fit } from './stand-users.ts';
 
 export type FlightRole = 'departure' | 'arrival';
 
@@ -15,6 +18,9 @@ export type FlightRole = 'departure' | 'arrival';
 export interface Home extends TerminalArea {
   code: string;
   role: FlightRole;
+  /** Where the aircraft stands, if anything is known about it. */
+  stand?: Stand;
+  fleet?: Fleet;
 }
 
 /** A flight that there is already. */
@@ -35,16 +41,30 @@ export interface Proposal {
   plan: string;
   /** Where a departure flies after its SID, as far as that fits into a line. An arrival has none. */
   points: string[];
+  /** How it suits the stand. */
+  fit?: Fit;
 }
 
 type Random = () => number;
 
-/** A flight that could be real, rather one that nobody does yet. Undefined if nothing is known about the traffic of the airport. */
-export function propose(wishes: Wishes, procedure: Procedure | undefined, home: Home, known: readonly Known[], random: Random = Math.random): Proposal | undefined {
-  const flights = overGates(candidatesFor(wishes, home), procedure, home);
-  const flight = pick(preferred(flights, (f) => !isKnown(f, known)), random);
+/**
+ * A flight that could be real: none of the refused ones, one that suits the stand, and rather one that nobody does yet.
+ * Undefined if nothing is known about the traffic of the airport.
+ */
+export function propose(
+  wishes: Wishes,
+  procedure: Procedure | undefined,
+  home: Home,
+  known: readonly Known[],
+  refused: readonly Known[] = [],
+  random: Random = Math.random,
+): Proposal | undefined {
+  const all = candidatesFor(wishes, home);
+  const flights = procedure ? suitedTo(procedure, all, home) : all;
+  const flight = pick(bestOf(flights.map((f) => ({ ...f, fit: fitAt(home, f) })), known, refused), random);
   if (!flight) return undefined;
-  const { airline, airport, type, gate } = flight;
+  const { airline, airport, type, fit } = flight;
+  const gate = gateFor(flight, procedure, home);
   const [from, to] = home.role === 'departure' ? [home, airport] : [airport, home];
   return {
     callsign: callsignFor(wishes.callsign, airline, known, random),
@@ -53,10 +73,19 @@ export function propose(wishes: Wishes, procedure: Procedure | undefined, home: 
     cruise: cruiseFor(type, from, to, random),
     procedure: procedure ?? gate?.procedure,
     ...(gate ? wayOver(gate, airport, home) : { plan: '', points: [] }),
+    fit,
   };
 }
 
-const isKnown = ({ airline, airport }: Candidate, known: readonly Known[]): boolean => known.some((k) => k.airport === airport.code && k.callsign.startsWith(airline.code));
+const fitAt = ({ stand, fleet }: Home, { airline, type, airport }: Candidate): Fit | undefined => stand && fitOf(stand, { callsign: airline.code, type, airport: airport.code }, fleet);
+
+/** Ground Radar gives a stand to an airline that it names before all others. */
+function bestOf<T extends Candidate & { fit: Fit | undefined }>(flights: readonly T[], known: readonly Known[], refused: readonly Known[]): readonly T[] {
+  const against: ((flight: T) => number)[] = [(f) => Number(isIn(refused, f)), ({ fit }) => fit?.misfit ?? 0, (f) => Number(isIn(known, f)), ({ fit }) => Number(!fit?.isNamed)];
+  return against.reduce(lowest, flights);
+}
+
+const isIn = (list: readonly Known[], { airline, airport }: Candidate): boolean => list.some((k) => k.airport === airport.code && k.callsign.startsWith(airline.code));
 
 /** One of them by chance. Those that there are many of come up more often. */
 function pick<T extends Candidate>(flights: readonly T[], random: Random): T | undefined {

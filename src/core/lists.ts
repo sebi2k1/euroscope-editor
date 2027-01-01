@@ -26,6 +26,13 @@ export function preferred<T>(list: readonly T[], test: (item: T) => boolean): re
   return some.length > 0 ? some : list;
 }
 
+/** Those that have the lowest number. */
+export function lowest<T>(list: readonly T[], numberOf: (item: T) => number): readonly T[] {
+  const numbers = list.map(numberOf);
+  const least = Math.min(...numbers);
+  return list.filter((_, i) => numbers[i] === least);
+}
+
 const collator = new Intl.Collator('en', { numeric: true });
 
 /** Compares names like people do, with A2 before A10. */

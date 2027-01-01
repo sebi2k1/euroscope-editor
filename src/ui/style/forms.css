@@ -70,6 +70,18 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
+.route b {
+  color: var(--text);
+}
+.route .unmet {
+  color: var(--warn);
+}
+.route .icon {
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
+  vertical-align: -2px;
+}
 .joins {
   display: flex;
   flex-wrap: wrap;

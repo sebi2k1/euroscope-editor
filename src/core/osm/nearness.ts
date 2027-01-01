@@ -1,3 +1,4 @@
+import { isInside } from '../geo/area.ts';
 import { bearing, distance, nearestOnSegment, towards, type LatLon } from '../geo/coords.ts';
 import { Lines } from '../geo/lines.ts';
 import { along, pathLength } from '../geo/path.ts';
@@ -76,13 +77,4 @@ function wholeLine({ kind, pts, closed }: OsmItem): LatLon[] {
   if (kind !== 'stand' || pts.length < 2) return pts;
   const [before, last] = pts.slice(-2);
   return [...pts, towards(last, bearing(before, last), FURTHER)];
-}
-
-/** Counts how often a line from the place to the east crosses the outline. */
-function isInside(p: LatLon, outline: readonly LatLon[]): boolean {
-  const crossed = outline.filter((a, i) => {
-    const b = outline.at(i - 1)!;
-    return a.lat > p.lat !== b.lat > p.lat && p.lon < ((b.lon - a.lon) * (p.lat - a.lat)) / (b.lat - a.lat) + a.lon;
-  });
-  return crossed.length % 2 === 1;
 }

@@ -107,6 +107,9 @@ WMT Wizz Air Malta: A21N×3 A321 [#### #@@]
 WZZ Wizz Air: A21N×3 A321 [#### #@@]
 `;
 
+/** Those that only carry cargo. */
+export const CARGO = new Set(['ABR', 'BCS', 'BOX', 'CKS', 'DHK', 'MNB', 'SWT', 'UPS']);
+
 /** By airport: an airline, its departures on a day, and their destinations. */
 export const FLIGHTS: Record<string, string> = {
   EDDM: `

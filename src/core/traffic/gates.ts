@@ -25,14 +25,28 @@ interface Flight {
   airport: LatLon;
 }
 
-/** Every flight with the SID or STAR that makes its way the shortest. If one is wished, only the flights that it suits are left. */
-export function overGates<T extends Flight>(flights: readonly T[], wished: Procedure | undefined, area: TerminalArea): (T & { gate?: Gate })[] {
-  const usual = usualOnes(area.procedures).flatMap((procedure) => gateOf(procedure, area) ?? []);
-  const best = flights.map((f) => ({ ...f, gate: shortest(usual.filter((gate) => mayUse(f.type, gate)), f.airport) }));
-  if (!wished) return best;
-  const gate = gateOf(wished, area);
-  return gate ? suitedTo(gate, best) : [...flights];
+/** The wished SID or STAR, or else the one that makes the way of a flight the shortest. */
+export const gateFor = (flight: Flight, wished: Procedure | undefined, area: TerminalArea): Gate | undefined => (wished ? gateOf(wished, area) : shortest(flight, usualGates(area)));
+
+/** A flight still takes a SID or STAR that is this much longer than the shortest one. */
+const DETOUR_MILES = 3;
+
+/** The flights that a SID or STAR suits. */
+export function suitedTo<T extends Flight>(procedure: Procedure, flights: readonly T[], area: TerminalArea): readonly T[] {
+  const [gate, usual] = [gateOf(procedure, area), usualGates(area)];
+  if (!gate) return flights;
+  const able = preferred(flights, (f) => mayUse(f.type, gate));
+  const detours = able.map((f) => milesOver(gate, f.airport) - leastMiles(f, usual, area));
+  const least = Math.min(...detours);
+  return able.filter((_, i) => detours[i] <= least + DETOUR_MILES);
 }
+
+function leastMiles(flight: Flight, gates: readonly Gate[], area: TerminalArea): number {
+  const gate = shortest(flight, gates);
+  return gate ? milesOver(gate, flight.airport) : milesBetween(area, flight.airport);
+}
+
+const usualGates = (area: TerminalArea): Gate[] => usualOnes(area.procedures).flatMap((procedure) => gateOf(procedure, area) ?? []);
 
 /** The SIDs or STARs for usual flights share a letter, such as OSTRA1W and NORDA2W, and no other letter is as common. */
 const usualOnes = (procedures: readonly Procedure[]): Procedure[] =>
@@ -58,18 +72,8 @@ function fixOf(name: string, airport: LatLon, { places, nav }: TerminalArea): Fi
 
 const milesOver = (gate: Gate, to: LatLon): number => gate.miles + milesBetween(gate.fix, to);
 
-const shortest = (gates: readonly Gate[], to: LatLon): Gate | undefined =>
-  gates.reduce<Gate | undefined>((best, gate) => (best && milesOver(best, to) <= milesOver(gate, to) ? best : gate), undefined);
-
-/** A flight still takes a SID or STAR that is this much longer than the shortest one. */
-const DETOUR_MILES = 3;
-
-function suitedTo<T extends Flight & { gate?: Gate }>(gate: Gate, flights: readonly T[]): T[] {
-  const able = preferred(flights, (f) => mayUse(f.type, gate));
-  const detourOf = (f: T) => milesOver(gate, f.airport) - (f.gate ? milesOver(f.gate, f.airport) : 0);
-  const least = Math.min(...able.map(detourOf));
-  return able.filter((f) => detourOf(f) <= least + DETOUR_MILES).map((f) => ({ ...f, gate }));
-}
+const shortest = ({ type, airport }: Flight, gates: readonly Gate[]): Gate | undefined =>
+  gates.filter((gate) => mayUse(type, gate)).reduce<Gate | undefined>((best, gate) => (best && milesOver(best, airport) <= milesOver(gate, airport) ? best : gate), undefined);
 
 /**
  * By their last point, after the public settings of the vSID plugin. Those for nobody are only given on request or to

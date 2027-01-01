@@ -1,7 +1,7 @@
 # What is verified and what is assumed
 
 EuroScope's formats are only partly documented. This list says which parts of the app rest on real files, which on
-documentation and which on assumptions. As of 31 December 2026.
+documentation and which on assumptions. As of 1 January 2027.
 
 **No edited file has been loaded into EuroScope yet, so work on a copy of your package.** Everything was tried in Chrome on
 Linux. Windows, Edge, Firefox and Safari haven't been tried.
@@ -33,6 +33,9 @@ It was also run on a package that can't be in this repository.
   percent longer than the shortest one. It uses each airway only in the direction it is open in, and reads back as the same
   points. Every SID and STAR of EDDM, EDDP and EDDN gets a flight that begins or ends where it does, and whose lines are
   short enough for EuroScope.
+- Ground Radar's stands are found at their own places, except for fewer than 1 in 200, whose area has a mistake or an odd
+  shape. Its table knows the size and the use of all aircraft types that are proposed. Most stands of EDDM, EDDP and EDDN get
+  a departure that meets all that the list asks for there. For the others, the form shows what isn't met.
 - Every taxiway, stand and holding point of an OpenStreetMap file is read. Taken over into an empty network, nothing is
   missing there.
 - The page asks for nothing by itself. Every other address than the one for OpenStreetMap's data is blocked.
@@ -42,7 +45,8 @@ It was also run on a package that can't be in this repository.
 - The end point name belongs to the last coordinate. Pieces join only at their ends. Exits are used in the order of the
   file. A vehicle may use a piece if its value AND the usage flag is not 0. (EuroScope's description of the `.ese`)
 - What Ground Radar's maps show by default, at which zoom and in which order. What the lines of TopSky's maps mean, which
-  maps are on by themselves and for which screens. (The developer guides of the plugins)
+  maps are on by themselves and for which screens. What the lines of Ground Radar's list of stands mean, which airports count
+  as Schengen, and what it gives up first if nothing fits. (The developer guides of the plugins)
 - The lines of a scenario and their order, that EuroScope takes four runways at most, and that the squawk 0000 is a vehicle.
   (EuroScope on the [file](https://www.euroscope.hu/wp/scenario-file/) and its
   [editor](https://www.euroscope.hu/wp/scenario-editor/))
@@ -75,8 +79,12 @@ It was also run on a package that can't be in this repository.
 - **How real the proposed flights are.** They look right, but they are no timetable. How often an airline flies somewhere is
   estimated, flight numbers are made up, and the level only follows from the distance, the type and the direction. Among the
   usual SIDs and STARs of a runway, a flight gets the one that makes its way the shortest. The app doesn't know closed
-  airways, other rules for flight plans, or whether the type fits the stand. EuroScope keeps 511 characters of a line, so the
-  simulator's route of a very long flight ends early, but not the one in its flight plan.
+  airways or other rules for flight plans. EuroScope keeps 511 characters of a line, so the simulator's route of a very long
+  flight ends early, but not the one in its flight plan.
+- **Whether a departure would really get its stand.** Ground Radar's list is made for arrivals. Where it asks for the airport
+  that a flight comes from, the app takes the one that a departure flies to. What isn't known about a flight, such as the size
+  of its type, never counts against it. Lines with `STANDLIST`, `PRIORITY`, `VIA` and `NOTREMARKS`, and what the plugin's
+  settings say about Schengen, aren't used. The stand of a lead-in line is the one 15 m before its end.
 - A type that no table has flies like a similar one. The Sequence tab names it.
 - An aircraft is on the ground if it is less than 200 ft above the elevation. One with the squawk 0000 counts as a flight if
   its plan names a departure and a destination.

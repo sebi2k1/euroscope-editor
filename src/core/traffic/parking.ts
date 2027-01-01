@@ -1,6 +1,7 @@
 import { distance, placeKey, type LatLon } from '../geo/coords.ts';
 import { nearestOnLine, pathLength, placeOnLine, type OnLine } from '../geo/path.ts';
 import { median } from '../lists.ts';
+import { standAt, type Stand } from '../plugins/stands.ts';
 import type { Taxi } from '../sector/ese.ts';
 import { firstOf, lastOf, type Junction, type Network } from '../sector/network.ts';
 import { findRoute } from '../sector/route.ts';
@@ -36,6 +37,15 @@ function parkedOn(piece: Taxi, p: LatLon): Parked | undefined {
 
 /** The place `gap` metres before the named end of a piece. */
 export const parkAt = (piece: Taxi, gap: number): OnLine | undefined => placeOnLine(piece.pts, pathLength(piece.pts) - gap);
+
+/** The area of a stand is drawn around the middle of an aircraft, which is about this far from the end of its line. */
+const MIDDLE = 15;
+
+/** What a list of stands says about the one that a lead-in line ends at. */
+export function listedStand(leadIn: Taxi, stands: readonly Stand[]): Stand | undefined {
+  const middle = parkAt(leadIn, MIDDLE);
+  return middle && standAt(stands, middle.at, middle.heading, leadIn.end);
+}
 
 /** How far from the ends the aircraft of a scenario stand. */
 export const usualGap = (planes: readonly LatLon[], taxis: readonly Taxi[]): number => median(planes.flatMap((p) => parkedAt(p, taxis)?.gap ?? [])) ?? 0;
