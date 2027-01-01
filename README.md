@@ -4,6 +4,9 @@ A viewer and editor for [EuroScope](https://www.euroscope.hu) packages: the grou
 `.sct`, screens (`.asr`) and the scenarios of its simulator. It is one HTML page that opens the files on your computer.
 Nothing is uploaded.
 
+[**Open the editor**](https://sebi2k1.github.io/euroscope-editor/) · [Manual](docs/manual.md) ·
+[What is verified and what is assumed](docs/verified.md) · [Contributing](CONTRIBUTING.md)
+
 ![A scenario at the made-up airport EDZZ, with a departure selected](docs/pictures/editor.webp)
 
 - **Ground network**: draw, join, split and move taxiways and runway exits. It finds mistakes and tests routes.
@@ -13,24 +16,22 @@ Nothing is uploaded.
   EDDN, the app proposes flights that could be real.
 - **Changes**: saving touches only the lines you changed. Export them, and apply them to the next AeroNav package.
 
-[**Manual**](docs/manual.md) · [What is verified and what is assumed](docs/verified.md) · [Contributing](CONTRIBUTING.md)
-
 ## Start
 
-You need [Node](https://nodejs.org) 22.18 or newer to build the page, and Chrome or Edge to use it.
+Open [the editor](https://sebi2k1.github.io/euroscope-editor/) in Chrome or Edge. **Example** shows it without any files of
+your own.
 
-```
-npm install
-npm run build
-```
-
-Open `dist/euroscope-ground-editor.html`. It needs no server. **Example** shows the app without any files of your own.
+It also works without the internet: right-click
+[the page as a file](https://sebi2k1.github.io/euroscope-editor/euroscope-ground-editor.html), choose **Save link as** and
+open what you saved.
 
 **Work on a copy of your package.** No edited file has been loaded into EuroScope yet.
 
 ## What leaves your computer
 
-Nothing of your files. Only when you click **Get …** for OpenStreetMap’s data, the page asks
+Nothing of your files. GitHub, where the page comes from,
+[logs the IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
+of its visitors. After that, the page asks for nothing until you click **Get …** for OpenStreetMap’s data. Then it asks
 [overpass.private.coffee](https://overpass.private.coffee/), a
 [public server](https://wiki.openstreetmap.org/wiki/Overpass_API), for the area around the airport. The browser blocks every
 other request, because the page itself forbids them.

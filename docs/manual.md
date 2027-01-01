@@ -9,7 +9,9 @@ The pictures show the made-up airport EDZZ, which **Example** on the start page 
 ## Start
 
 1. Copy your package to a folder outside of `AppData`, for example Documents. Chrome lets no page change files in `AppData`.
-2. Open `euroscope-ground-editor.html` in Chrome or Edge.
+2. Open [the editor](https://sebi2k1.github.io/euroscope-editor/) in Chrome or Edge. For work without the internet,
+   right-click [the page as a file](https://sebi2k1.github.io/euroscope-editor/euroscope-ground-editor.html), choose
+   **Save link as** and open what you saved.
 3. Choose **Package folder** and pick the folder with your `.sct`, `.ese`, `.asr` and `.prf` files, or drop it on the page.
    Scenarios (`.txt`) in it are found too.
 
